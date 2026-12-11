@@ -1,8 +1,11 @@
 ---
+interface Props {
+  title: string;
+  description?: string;
+}
 import "../styles/globals.css";
 
-const title = "静カニの読書記録";
-const description = "静カニの読書記録";
+const { title, description } = Astro.props;
 const siteUrl = "https://shizukani-cp.github.io/book/";
 ---
 
@@ -13,12 +16,12 @@ const siteUrl = "https://shizukani-cp.github.io/book/";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-    <title>{title}</title>
+    <title>{title} - 静カニの読書記録</title>
     <meta name="description" content={description} />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={siteUrl} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content="{`${title} - 静カニの読書記録`}" />
     <meta property="og:description" content={description} />
 
     <link rel="alternate" type="application/rss+xml" title={title} href="/book/rss.xml" />

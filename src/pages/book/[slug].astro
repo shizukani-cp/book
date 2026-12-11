@@ -19,7 +19,7 @@ const { book } = Astro.props;
 import { render } from 'astro:content';
 const { Content } = await render(book);
 ---
-<Layout>
+<Layout title={book.data.title} description={`「${book.data.title}」の記録`}>
   <h1>{book.data.title}</h1>
   <p>{book.data.isbn} {book.data.started}-{book.data.finished}</p>
 
